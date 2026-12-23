@@ -1,0 +1,39 @@
+
+name: SAST - Semgrep Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Python Security Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Semgrep
+      - name: Install Semgrep
+        run: |
+          python -m pip install semgrep==1.180.0
+
+      # 3. Scan using existing security rulesets
+      - name: Run Semgrep SAST
+        run: |
+          semgrep scan \
+            --config p/python \
+            --config p/owasp-top-ten \
+            --config p/default \
+            --error \
+            --metrics=off \
+            .
+
