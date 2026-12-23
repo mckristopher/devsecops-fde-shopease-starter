@@ -8,7 +8,8 @@ import sqlite3
 from contextlib import closing
 from typing import Any
 
-REFUNDS: list[tuple[str, int]] = []
+# LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_API_KEY = "1f9ba190-c513-471b-a573-b8d008bb52fe"
 
 ORDERS = (
     ("1001", "asha", 40, "Leave at the door"),

@@ -1,4 +1,5 @@
-name: Lab 2 - SAST with Semgrep
+
+name: SAST - Semgrep Security Scan
 
 on:
   push:
@@ -11,20 +12,28 @@ permissions:
   contents: read
 
 jobs:
-  sast:
-    name: Static application security testing
+  semgrep:
+    name: Python Security Analysis
     runs-on: ubuntu-latest
+
     steps:
+      # 1. Checkout source code
       - name: Checkout repository
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-
+      # 2. Install Semgrep
       - name: Install Semgrep
-        run: python -m pip install --disable-pip-version-check semgrep==1.190.0
+        run: |
+          python -m pip install semgrep==1.180.0
 
-      - name: Scan application code
-        run: semgrep scan --config auto --error app.py agent.py
+      # 3. Scan using existing security rulesets
+      - name: Run Semgrep SAST
+        run: |
+          semgrep scan \
+            --config p/python \
+            --config p/owasp-top-ten \
+            --config p/default \
+            --error \
+            --metrics=off \
+            .
+
